@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --color-turquoise-cyan: #09D8C7;
+  --color-deep-slate-navy: #17364F;
+  --color-deep-plum: #411E3A;
+  --color-crimson-red: #BD0927;
+  --color-dark-maroon: #500A1F;
+  --color-midnight-abyss: #0D1A2F;
+
+  /* Backgrounds */
+  --bg-primary: #F5F0E6; /* Warm Ivory */
+  --bg-secondary: #FFFDFA; /* Pure Soft White */
+  --bg-alternate: #EDE5D8; /* Pale Warm Sand */
+  --bg-card: #FFFCF6; /* Soft Ivory */
+  --bg-card-secondary: #F0F2F1; /* Light Cool Grey */
+  --bg-dark: #0D1A2F; /* Midnight Abyss */
+
+  /* Text */
+  --text-heading: #10131C; /* Midnight Black */
+  --text-heading-secondary: #17364F; /* Deep Slate Navy */
+  --text-body: #292D35; /* Charcoal */
+  --text-body-secondary: #56616D; /* Slate Grey */
+  --text-muted: #92918D; /* Muted Stone Grey */
+  --text-on-dark: #F8F5EF; /* Warm White */
+
+  /* Buttons */
+  --btn-primary-bg: #BD0927;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #500A1F;
+  --btn-secondary-bg: #17364F;
+  --btn-secondary-text: #FFFFFF;
+  --btn-secondary-hover: #0D1A2F;
+  --btn-outline-border: #09D8C7;
+  --btn-outline-text: #17364F;
+  --btn-outline-hover-bg: #09D8C7;
+  --btn-outline-hover-text: #0D1A2F;
+
+  /* Links / Icons / Borders */
+  --accent: #BD0927;
+  --link: #17364F;
+  --link-hover: #BD0927;
+  --icon: #17364F;
+  --icon-hover: #09D8C7;
+  --border: #DED7CB; /* Warm Stone */
+  --divider: #D5D9D9; /* Soft Slate */
+
+  /* Inputs */
+  --input-bg: #FFFDFA;
+  --input-border: #DED7CB;
+  --input-text: #10131C;
+  --input-placeholder: #92918D;
+  --input-focus: #09D8C7;
+  --selection: #B9F4EC; /* Pale Turquoise */
+
+  /* Badges / Effects */
+  --badge-bg: #411E3A;
+  --badge-text: #F8F5EF;
+  --shadow: #0D1A2F;
+  --overlay: #0D1A2F;
+
+  /* States */
+  --success: #147D64; /* Deep Teal Green */
+  --warning: #C58A32; /* Burnished Amber */
+  --error: #BD0927;
+  --disabled-bg: #D9D8D3; /* Muted Grey */
+  --disabled-text: #9299A1; /* Slate Grey */
+
+  /* Gradient */
+  --gradient: linear-gradient(135deg, #09D8C7, #411E3A, #BD0927);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 24px;
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+  font-family: system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.section-cream { background-color: var(--bg-primary); color: var(--text-heading); padding: 24px; border: 1px solid var(--border); }
+.section-navy { background-color: var(--color-deep-slate-navy); color: var(--text-on-dark); padding: 24px; }
+.section-abyss { background-color: var(--bg-dark); color: var(--text-on-dark); padding: 24px; }
+.section-plum { background-color: var(--color-deep-plum); color: var(--text-on-dark); padding: 24px; }
+.section-maroon { background-color: var(--color-dark-maroon); color: var(--text-on-dark); padding: 24px; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.btn-crimson {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-bg);
+  padding: 12px 24px; border-radius: 8px; cursor: pointer;
 }
+.btn-outline-dark {
+  background-color: transparent;
+  color: var(--btn-outline-text);
+  border: 1px solid var(--btn-outline-border);
+  padding: 12px 24px; border-radius: 8px; cursor: pointer;
+}
+.highlight-cyan { color: var(--color-turquoise-cyan); }
