@@ -2,6 +2,10 @@
 
 
 :root {
+
+  --background: #F5F0E6;
+  --foreground: #292D35;
+
   /* Brand */
   --color-turquoise-cyan: #09D8C7;
   --color-deep-slate-navy: #17364F;
