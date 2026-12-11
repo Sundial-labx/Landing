@@ -40,7 +40,7 @@ const MEMBERS: Member[] = [
     quote:
       "Shaping product visions into impactful digital experiences, building scalable solutions that redefine industries and empower businesses to compete, innovate, and grow.",
     focus: ["Product Strategy", "Digital Innovation", "Business Transformation"],
-    photo: "/images/team/adaeze.jpg",
+    photo: "/images/team/faith.png",
     sway: { angle: 1.4, duration: 5.2, delay: 0 },
   },
   {
@@ -54,7 +54,7 @@ const MEMBERS: Member[] = [
     quote:
       "Designing intuitive digital experiences that bridge creativity and technology, transforming complex ideas into elegant, accessible, and user-centred products that make technology more meaningful.",
     focus: ["User Experience Design", "Interface Design", "Design Innovation"],
-    photo: "/images/team/tobi.jpg",
+    photo: "/images/team/gaius.jpeg",
     sway: { angle: 1.8, duration: 4.4, delay: 0.6 },
   },
   {
@@ -68,7 +68,7 @@ const MEMBERS: Member[] = [
     quote:
       "Spearheaded the development of an integrated logistics infrastructure ecosystem designed to challenge platforms like Odoo and Zoho while giving small businesses a competitive advantage.",
     focus: ["Advance infrastructure", "Military Technology", "Governance"],
-    photo: "/images/team/adaeze.jpg",
+    photo: "/images/team/davies.png",
     sway: { angle: 1.4, duration: 5.2, delay: 0 },
   },
   {
@@ -77,7 +77,7 @@ const MEMBERS: Member[] = [
     role: "Product Design",
     company: "Sundial Labs",
     city: "Abuja",
-    sector: "Transformation",
+    sector: "Design Specialist",
     years: 3,
     quote:
       "Designing intuitive digital products while bridging frontend experiences and backend engineering to deliver seamless, scalable, and user-centred solutions.",
@@ -96,7 +96,7 @@ const MEMBERS: Member[] = [
     quote:
       "Advancing sustainable agricultural practices through innovation, modern farming techniques, and technology-driven solutions that improve productivity and strengthen food systems.",
     focus: ["Agricultural Innovation", "Sustainable Farming", "Food Production"],
-    photo: "/images/team/lerato.jpg",
+    photo: "/images/team/abdulah.png",
     sway: { angle: 1.3, duration: 5.4, delay: 0.9 },
   },
 ];
