@@ -1,4 +1,3 @@
-
 :root {
   --page-bg: #F5F0E6;
   --ink: #10131C;
@@ -12,6 +11,14 @@
 
   --text-secondary: #56616D;
   --text-muted: #92918D;
+
+  /* Team section */
+  --team-ink: var(--ink);
+  --team-card: #FCFAF5;
+  --team-card-line: rgba(23, 54, 79, 0.1);
+  --team-wire: rgba(23, 54, 79, 0.4);
+  --team-back-a: var(--brand-plum);
+  --team-back-b: var(--brand-maroon);
 }
 
 @font-face {
@@ -45,6 +52,12 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .site-shell {
@@ -314,6 +327,498 @@ a {
   background: var(--brand-plum);
 }
 
+/* ==========================================================
+   TEAM SECTION
+   ========================================================== */
+
+.team-section {
+  position: relative;
+  width: 100%;
+  padding-bottom: 36px;
+  background: var(--page-bg);
+  color: var(--team-ink);
+  overflow-x: clip;
+  scroll-margin-top: 0;
+}
+
+.team-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 4.5%;
+}
+
+/* Rail runs the full viewport width, edge to edge. */
+.team-rail {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--team-wire);
+  opacity: 0.9;
+}
+
+/* Heading */
+
+.team-heading-block {
+  position: absolute;
+  z-index: 3;
+  top: 56px;
+  left: 4.5%;
+  right: 4.5%;
+  pointer-events: none;
+}
+
+.team-heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-inter-tight), var(--font-inter), Arial, sans-serif;
+  font-size: clamp(40px, 6.2vw, 92px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.team-heading-mask {
+  display: block;
+  overflow: visible;
+}
+
+.team-heading-mask--second {
+  padding-left: clamp(56px, 15vw, 230px);
+}
+
+.team-heading-line {
+  display: inline-block;
+  will-change: transform, opacity;
+  color: var(--team-ink);
+}
+
+.team-heading-line--muted {
+  color: var(--red);
+}
+
+.team-note {
+  position: absolute;
+  top: 8px;
+  left: clamp(280px, 44vw, 640px);
+  max-width: 230px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+
+/* Maroon block behind the lower half of the cards, echoing the hero's red panel */
+
+.team-panel {
+  position: absolute;
+  z-index: 1;
+  top: 54%;
+  bottom: -36px;
+  left: 9%;
+  right: calc(50% - 50vw);
+  background:
+    radial-gradient(90% 120% at 0% 100%, rgba(65, 30, 58, 0.9), transparent 70%),
+    var(--brand-maroon);
+  pointer-events: none;
+}
+
+.team-check {
+  font-style: normal;
+  color: #078f84;
+}
+
+.team-face--back .team-check {
+  color: var(--brand-turquoise);
+}
+
+/* Cards grid */
+
+.team-grid {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(12px, 1.8vw, 32px);
+  padding-left: 1%;
+  padding-right: 1%;
+  --base: clamp(232px, 18.5vw, 280px);
+}
+
+.team-col {
+  position: relative;
+  padding-top: var(--drop);
+  --ratio: 0.64;
+}
+
+.team-col:nth-child(1) {
+  --drop: var(--base);
+  --ratio: 0.58;
+}
+
+.team-col:nth-child(2) {
+  --drop: calc(var(--base) + 34px);
+  --ratio: 0.62;
+}
+
+.team-col:nth-child(3) {
+  --drop: var(--base);
+  --ratio: 0.58;
+}
+
+.team-col:nth-child(4) {
+  --drop: calc(var(--base) + 22px);
+  --ratio: 0.62;
+}
+
+.team-col:nth-child(5) {
+  --drop: calc(var(--base) + 4px);
+  --ratio: 0.58;
+}
+
+/* The wire runs from the rail down to the clip. It is anchored to the
+   grid top (which sits just under the rail) via negative offset. */
+.team-wire {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 1px;
+  height: calc(var(--drop) - 28px);
+  margin-left: -0.5px;
+  background: var(--team-wire);
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+.team-hanger {
+  position: relative;
+  max-width: 232px;
+  margin: 0 auto;
+}
+
+.team-swing,
+.team-idle {
+  position: relative;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.team-clip {
+  position: absolute;
+  z-index: 4;
+  top: -14px;
+  left: 50%;
+  width: 14px;
+  height: 22px;
+  margin-left: -7px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #0d2335, #3a6486 45%, #0d2335);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.team-clip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 22px;
+  height: 4px;
+  margin-left: -11px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0d2335, #335a7a 50%, #0d2335);
+}
+
+/* Card + flip */
+
+.team-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  min-height: 300px;
+  transform-style: preserve-3d;
+  border-radius: 18px;
+}
+
+.team-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 12px;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 2px 4px rgba(16, 19, 28, 0.06),
+    0 22px 40px -14px rgba(23, 54, 79, 0.42);
+}
+
+.team-face--front {
+  border: 1px solid var(--team-card-line);
+  background: var(--team-card);
+  color: var(--team-ink);
+}
+
+.team-face--back {
+  cursor: pointer;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(9, 216, 199, 0.18), transparent 60%),
+    linear-gradient(160deg, var(--team-back-a) 10%, var(--team-back-b) 100%);
+  color: var(--page-bg);
+  transform: rotateY(180deg);
+  padding: 12px 14px 14px;
+}
+
+.team-meta-row,
+.team-footer-row,
+.team-focus-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.team-meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px 8px;
+}
+
+.team-face--back .team-meta-row {
+  padding: 0 0 18px;
+  color: rgba(245, 240, 230, 0.72);
+}
+
+/* Photo */
+
+.team-photo-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.team-portrait {
+  position: absolute;
+  inset: 0;
+  background: #2a1426;
+}
+
+.team-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+}
+
+.team-portrait--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 28%, #6a3360, #2a1226 78%);
+  color: var(--brand-turquoise);
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* Toggle buttons */
+
+.team-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-turquoise);
+  color: var(--brand-navy);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.team-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.team-toggle:hover {
+  transform: scale(1.1);
+}
+
+.team-toggle:active {
+  transform: scale(0.94);
+}
+
+.team-toggle:focus-visible {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 2px;
+}
+
+.team-toggle--close {
+  right: 12px;
+  bottom: 12px;
+  background: transparent;
+  color: var(--brand-turquoise);
+  box-shadow: inset 0 0 0 1px rgba(9, 216, 199, 0.6);
+}
+
+.team-toggle--close:focus-visible {
+  outline-color: var(--brand-turquoise);
+}
+
+.team-toggle--close:hover {
+  background: rgba(9, 216, 199, 0.16);
+}
+
+/* Identity (front) */
+
+.team-identity {
+  padding: 10px 4px 8px;
+}
+
+.team-identity h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.team-role {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.team-company {
+  margin: 1px 0 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+/* Footer ruler */
+
+.team-footer {
+  padding: 0 4px;
+}
+
+.team-footer-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.team-ticks {
+  position: relative;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(23, 54, 79, 0.22) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.team-ticks i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brand-navy) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* Back face */
+
+.team-back-identity h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.team-back-identity p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: rgba(245, 240, 230, 0.62);
+}
+
+.team-quote {
+  margin: 14px 0 0;
+  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.team-focus {
+  margin-top: auto;
+  padding-right: 40px;
+}
+
+.team-focus-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--brand-turquoise);
+}
+
+.team-focus ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.team-focus li::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--brand-turquoise);
+  vertical-align: middle;
+}
+
+.team-focus li {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
 /* TABLET */
 
 @media (max-width: 900px) {
@@ -359,6 +864,76 @@ a {
     left: 65px;
     bottom: 38px;
     font-size: clamp(17px, 3vw, 26px);
+  }
+
+  /* Team: two columns, heading flows above the cards */
+  .team-heading-block {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding-top: 72px;
+    margin-bottom: 24px;
+  }
+
+  .team-note {
+    position: static;
+    max-width: 280px;
+    margin-top: 18px;
+  }
+
+  .team-heading-mask--second {
+    padding-left: 12vw;
+  }
+
+  .team-panel {
+    display: none;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+    padding-left: 0;
+    padding-right: 0;
+    --base: 70px;
+  }
+
+  .team-hanger {
+    max-width: 260px;
+  }
+
+  .team-col:nth-child(5) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 7px);
+  }
+
+  .team-col:nth-child(n) {
+    --drop: var(--base);
+  }
+
+  .team-col:nth-child(even) {
+    --drop: calc(var(--base) + 30px);
+  }
+
+  .team-col:nth-child(5) {
+    --drop: var(--base);
+  }
+
+  /* Each row gets its own short rail. */
+  .team-col::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -12px;
+    right: -12px;
+    height: 1px;
+    background: var(--team-wire);
+  }
+
+  .team-wire {
+    top: 0;
+    height: var(--drop);
   }
 }
 
@@ -462,6 +1037,39 @@ a {
     width: 43px;
     height: 43px;
     font-size: 21px;
+  }
+
+  .team-stage {
+    padding: 0 5%;
+  }
+
+  .team-grid {
+    column-gap: 14px;
+  }
+
+  .team-card {
+    min-height: 320px;
+  }
+
+  .team-identity h3,
+  .team-back-identity h3 {
+    font-size: 14px;
+  }
+
+  .team-role,
+  .team-company,
+  .team-focus li,
+  .team-back-identity p {
+    font-size: 10px;
+  }
+
+  .team-quote {
+    font-size: 13px;
+    margin-top: 12px;
+  }
+
+  .team-portrait--fallback {
+    font-size: 40px;
   }
 }
 

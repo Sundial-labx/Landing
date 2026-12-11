@@ -1,8 +1,8 @@
 
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
+import type { Metadata } from "next";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 const nevera = localFont({
   src: "../../public/fonts/Nevera.otf",
@@ -12,6 +12,18 @@ const nevera = localFont({
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -28,7 +40,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${nevera.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${nevera.variable} ${inter.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
